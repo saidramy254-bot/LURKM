@@ -20,6 +20,12 @@ canvas{background:#000428;border-radius:12px;border:1px solid #333;max-width:98v
 table{width:100%;border-collapse:collapse} th{background:#0f2a44;padding:9px} td{border:1px solid #333;padding:9px} tr:nth-child(even) td{background:#14143a}
 footer{color:#888;font-size:12px;padding:16px;border-top:1px solid #222} footer b{color:#fff}
 a{color:#8fd4ff}
+.collatz-seq{background:#050510;border:1px solid #ffcc00;border-radius:12px;padding:14px;line-height:2;direction:ltr;text-align:center;font-size:14px;word-break:break-all}
+.collatz-seq b{color:#ffcc00}
+.collatz-input{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.collatz-input input{background:#050510;color:#fff;border:1px solid #444;border-radius:999px;padding:10px 16px;font-size:16px;width:180px;text-align:center}
+.collatz-btn{background:#ffcc00;border:0;padding:10px 22px;border-radius:999px;font-weight:900;cursor:pointer}
+.collatz-result{background:#050510;border:1px solid #333;border-radius:12px;padding:12px;line-height:2;direction:ltr;text-align:center;font-size:13px;word-break:break-all;min-height:44px}
 </style>
 </head>
 <body>
@@ -27,7 +33,7 @@ a{color:#8fd4ff}
 <main>
 <h1>🌍 الأرض ثابتة — <span>الأقمار تدور حول محاور خفية</span></h1>
 <p class="lead">الأرض ثابتة في المركز. الشمس كدور عليها. الكواكب تمحاو. الأقمار بقاو كيدورو على المحور ديالهم.</p>
-<div class="badges"><span>الكواكب: 0 — تم محوها</span><span>الأقمار: 4 + قمر الأرض = 5</span><span>السرعات: حقيقية</span></div>
+<div class="badges"><span>الكواكب: 0 — تم محوها</span><span>الأقمار: 4 + قمر الأرض = 5</span><span>السرعات: حقيقية</span><span>LURKM-KEY: 384400-1</span></div>
 <div class="controls">
 <button id="btn" class="btn">⏸ إيقاف</button>
 <label>السرعة <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1"> <b id="sv">1.0x</b></label>
@@ -47,10 +53,19 @@ a{color:#8fd4ff}
 <tr><td>إيو</td><td>المشتري — ممسوح</td><td>1.097</td><td>1.769 يوم</td></tr>
 <tr><td>تيتانيا</td><td>أورانوس — ممسوح</td><td>1.134</td><td>8.706 يوم</td></tr></table>
 <p>كلهم داخل ±0.21 UTL. 1 UTL = 384,400 كلم. المسافات مضغوطة باش تبان، السرعات حقيقية 100%.</p></div>
+<div class="box"><h2>🔢 LURKM - Collatz: لورا كتعرف مولاها</h2>
+<p><b>LURKM-KEY: 384400-1</b> — <b>384400 = 1 UNITY</b> — 1 UTL = 384,400 كلم</p>
+<p>القاعدة: إلا كان العدد زوجي → قسمو على 2، إلا كان فردي → ضربو ف 3 و زيد 1. أي عدد، مهما كان كبير، كيرجع لـ <b>1</b>. بحال لورا كتعرف مولاها.</p>
+<p><b>البرهان ديال LURKM - 47 خطوة فقط - و ما طلعش الفوق كاع، غير هبط لـ 1:</b></p>
+<div class="collatz-seq">384400 → 192200 → 96100 → 48050 → 24025 → 72076 → 36038 → 18019 → 54058 → 27029 → 81088 → 40544 → 20272 → 10136 → 5068 → 2534 → 1267 → 3802 → 1901 → 5704 → 2852 → 1426 → 713 → 2140 → 1070 → 535 → 1606 → 803 → 2410 → 1205 → 3616 → 1808 → 904 → 452 → 226 → 113 → 340 → 170 → 85 → 256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 → <b>1</b></div>
+<p style="text-align:center"><b>جرب نتا أي عدد:</b></p>
+<div class="collatz-input"><input id="collatzInput" type="number" value="384400" min="1"><button class="collatz-btn" onclick="runCollatz()">جرب Collatz ▶</button></div>
+<div id="collatzResult" class="collatz-result">دخل عدد و كليكي جرب — غادي يرجع لـ 1</div>
+<p style="text-align:center">هوما جربو حتى 10^100 و ما برهنوش. LURKM كتقول: <b>384400 كتعرف مولاها و رجعات لـ 1.</b></p></div>
 <div class="box"><h2>📖 الفكرة</h2><p>الكواكب تمحاو، ولكن الأقمار بقاو كيدورو على المحور ديالهم. النظام ماشي كتلة، النظام هو مدار + محور + رنين. القمر كيدور على نقطة، ماشي على حجر. هادا هو جوهر UTL — الكون الصغير.</p>
 <p><a href="index.html">← رجع للرئيسية</a> | <a href="EarthDome.html">EarthDome</a> | <a href="The5MoonsUTL.html">The5MoonsUTL</a></p></div>
 </main>
-<footer><b>SAID KHAZAR</b> — Settat — 0.0 UTL<br>UTL - LURKM • الكون الصغير و الكوكب الممدود • خيال سينمائي</footer>
+<footer><b>SAID KHAZAR</b> — Settat — 0.0 UTL<br>UTL - LURKM • الكون الصغير و الكوكب الممدود • خيال سينمائي • LURKM-KEY: 384400-1</footer>
 <script>
 const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');const CX=450,CY=410;let running=true,t=0,animId=null;
 const $=id=>document.getElementById(id);const els={btn:$('btn'),speed:$('speed'),sv:$('sv'),showMoons:$('showMoons'),showOrbits:$('showOrbits'),showNames:$('showNames'),showAxis:$('showAxis'),realSpeeds:$('realSpeeds')};
@@ -62,7 +77,6 @@ const hidden=[
 {name:'نبتون',axis:'محور نبتون',orbitR:156,period:60190.03,styl:.8,moon:{name:'تريتون',period:5.877,orbitR:22,size:4,color:'#aeeaff',styl:-4.5,utl:'0.923',retro:true}}];
 function circle(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fillStyle=c;ctx.fill()}
 function orbit(x,y,r){if(!els.showOrbits.checked)return;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.strokeStyle='rgba(255,255,255,.18)';ctx.stroke()}
-// FIX: label بخلفية باش ما يتداخلش
 function label(txt,x,y,small=false){
   if(!els.showNames.checked) return;
   ctx.font= small ? 'bold 11px Arial' : 'bold 12px Arial';
@@ -91,7 +105,6 @@ orbit(sx,sy,h.orbitR);
 if(els.showAxis.checked){
   ctx.strokeStyle='rgba(255,204,0,.85)';ctx.lineWidth=1.5;
   ctx.beginPath();ctx.moveTo(ax-8,ay);ctx.lineTo(ax+8,ay);ctx.moveTo(ax,ay-8);ctx.lineTo(ax,ay+8);ctx.stroke();
-  // الاسم ديال المحور الفوق باش ما يتلاقاش مع القمر
   label(h.axis,ax,ay-26,true);
 }
 if(!els.showMoons.checked)return;
@@ -106,6 +119,13 @@ if(running)animId=requestAnimationFrame(frame);
 els.btn.addEventListener('click',()=>{running=!running;els.btn.textContent=running?'⏸ إيقاف':'▶ تشغيل';if(running)frame();else cancelAnimationFrame(animId)});
 els.speed.addEventListener('input',()=>els.sv.textContent=parseFloat(els.speed.value).toFixed(1)+'x');
 frame();
+function runCollatz(){
+  let n=parseInt(document.getElementById('collatzInput').value);
+  if(!n||n<1){document.getElementById('collatzResult').textContent='دخل عدد صحيح أكبر من 0';return;}
+  let seq=[n],cur=n,guard=0;
+  while(cur!==1&&guard<5000){cur=(cur%2===0)?cur/2:cur*3+1;seq.push(cur);guard++;}
+  document.getElementById('collatzResult').innerHTML=seq.join(' → ')+' — <b>'+(seq.length-1)+' خطوة → 1 UNITY</b>';
+}
 </script>
 </body>
-</html>
+                                                                                           </html>
